@@ -1,0 +1,11 @@
+google-adk
+google-genai
+fastapi
+uvicorn[standard]
+httpx
+beautifulsoup4
+pymupdf
+firebase-admin
+pydantic-settings
+python-multipart
+pytest
