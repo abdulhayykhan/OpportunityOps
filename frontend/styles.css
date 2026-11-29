@@ -63,6 +63,15 @@ h1, h2, h3, .brand-name {
   color: var(--muted);
 }
 
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #a7f3d0;
+}
+
 /* ==================== AMBIENT ATMOSPHERE ==================== */
 .ambient-canvas {
   position: fixed;
@@ -1339,6 +1348,33 @@ textarea:focus {
 
   .cockpit-glass {
     transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-inner {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .brand-emblem {
+    width: 44px;
+    height: 32px;
+  }
+
+  .brand-name {
+    font-size: 0.98rem;
+  }
+
+  .brand-sub,
+  #nav-scam-btn,
+  #user-pill {
+    display: none;
+  }
+
+  .topbar-actions .btn-sm {
+    padding: 7px 10px;
+    font-size: 0.78rem;
   }
 }
 
