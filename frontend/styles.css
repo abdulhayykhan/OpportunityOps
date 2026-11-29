@@ -565,7 +565,7 @@ code {
 
 .section-head {
   text-align: center;
-  max-width: 650px;
+  max-width: 780px;
   margin: 0 auto 32px;
 }
 
@@ -581,6 +581,7 @@ code {
 .section-head h2 {
   margin: 0 0 8px;
   font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  text-wrap: balance;
 }
 
 .grid-3col {
@@ -733,11 +734,17 @@ code {
 
 .footer {
   display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 22px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-row {
+  display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 28px 22px 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
   flex-wrap: wrap;
 }
 
@@ -748,25 +755,32 @@ code {
 }
 
 .footer-credit {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 0.73rem;
+  color: rgba(148, 163, 184, 0.52);
+  letter-spacing: 0.01em;
 }
 
 .footer-author-link {
-  color: var(--emerald-bright);
-  font-weight: 600;
+  color: rgba(203, 213, 225, 0.68);
+  font-weight: 500;
   text-decoration: none;
-  transition: color 0.15s ease;
+  transition: color 0.18s ease;
 }
 
 .footer-author-link:hover {
-  color: var(--cyan);
+  color: var(--emerald-bright);
   text-decoration: underline;
 }
 
 .app-footer {
-  padding-bottom: 28px;
+  padding-bottom: 20px;
 }
 
 .footer-status {
