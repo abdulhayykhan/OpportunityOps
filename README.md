@@ -41,6 +41,25 @@
 
 ---
 
+## Quick Start (Local)
+
+### Backend
+```bash
+cd backend
+.venv/Scripts/activate   # or source .venv/bin/activate
+cp .env.example .env
+uvicorn app.main:app --reload --port 8080
+```
+
+### Frontend
+Serve `frontend/` with any static server (or Firebase Hosting emulator):
+```bash
+python -m http.server 5500 --directory frontend
+```
+Then open `http://localhost:5500` (it automatically talks to `http://127.0.0.1:8080/api/...`).
+
+---
+
 ## Documentation
 * [Architecture & Agent Design](docs/ARCHITECTURE.md)
 * [Backend API Reference](docs/API.md)

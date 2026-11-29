@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Backend Admin SDK handles server-side writes/reads from Cloud Run.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

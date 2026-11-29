@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpportunityOps — Multi-Agent Scholarship &amp; Internship Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">OO</div>
+        <div>
+          <h1>OpportunityOps</h1>
+          <p class="brand-sub">Google ADK + Gemini Multi-Agent Copilot for Pakistani Students</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="user-pill" class="user-pill">Guest Student</span>
+        <button id="auth-btn" class="btn btn-ghost btn-sm" type="button">Sign in with Google</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar">
+    <div class="container tabbar-inner">
+      <button class="tab-btn active" data-tab="discover" type="button">
+        1. Discover &amp; Match
+      </button>
+      <button class="tab-btn" data-tab="scam" type="button">
+        2. Scam Shield
+      </button>
+      <button class="tab-btn" data-tab="studio" type="button">
+        3. Application Studio &amp; Tracker <span id="tracker-badge" class="badge-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- TAB 1: DISCOVER & MATCH -->
+    <section id="tab-discover" class="tab-panel active">
+      <div class="grid-2col">
+        <aside class="card sidebar-card">
+          <div class="card-header">
+            <h2>Student CV &amp; Search</h2>
+            <button id="sample-cv-btn" class="btn btn-outline btn-xs" type="button">
+              Load Sample PK CV
+            </button>
+          </div>
+
+          <label class="upload-box" for="cv-file-input">
+            <input id="cv-file-input" type="file" accept=".pdf" hidden />
+            <span class="upload-title">Upload CV PDF</span>
+            <span class="upload-sub" id="cv-file-label">Click to select a PDF (max 5 MB)</span>
+          </label>
+
+          <div id="cv-preview" class="cv-preview hidden">
+            <div class="cv-preview-head">
+              <div>
+                <strong id="cv-name">Student Name</strong>
+                <div id="cv-edu" class="muted small"></div>
+              </div>
+              <span id="cv-gpa" class="pill pill-emerald"></span>
+            </div>
+            <div id="cv-skills" class="skill-chips"></div>
+          </div>
+
+          <form id="discover-form" class="form-stack">
+            <div class="field">
+              <label for="query-input">What are you looking for?</label>
+              <input
+                id="query-input"
+                type="text"
+                value="fully funded scholarships and AI/software internships for Pakistani students 2026 2027"
+                required
+              />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="category-select">Category</label>
+                <select id="category-select">
+                  <option value="All">All</option>
+                  <option value="Scholarship">Scholarships</option>
+                  <option value="Internship">Internships</option>
+                  <option value="Fellowship">Fellowships</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="region-select">Target Region</label>
+                <select id="region-select">
+                  <option value="Pakistan & International">Pakistan &amp; Global</option>
+                  <option value="Pakistan Only">Pakistan Local</option>
+                  <option value="Europe, UK, USA & Asia">International</option>
+                </select>
+              </div>
+            </div>
+
+            <button id="discover-btn" class="btn btn-primary btn-full" type="submit">
+              Run Multi-Agent Search &amp; Verify
+            </button>
+          </form>
+        </aside>
+
+        <div class="results-column">
+          <div class="card stepper-card">
+            <div class="stepper-header">
+              <h2>Live Agent Pipeline</h2>
+              <span id="pipeline-status-text" class="muted small">Ready — upload CV or load sample CV to begin</span>
+            </div>
+            <div class="stepper">
+              <div class="step-node" data-agent="orchestrator"><span class="dot"></span>Orchestrator</div>
+              <div class="step-node" data-agent="scout"><span class="dot"></span>Scout</div>
+              <div class="step-node" data-agent="verifier"><span class="dot"></span>Verifier</div>
+              <div class="step-node" data-agent="matcher"><span class="dot"></span>Matcher</div>
+            </div>
+          </div>
+
+          <div id="opportunities-empty" class="card empty-state">
+            <h3>Find Verified Opportunities Tailored to Your CV</h3>
+            <p>
+              <strong>Scout</strong> searches live web sources, <strong>Verifier</strong> audits official domains and
+              scam signals in parallel, and <strong>Matcher</strong> ranks your fit with missing document checks.
+            </p>
+          </div>
+
+          <div id="opportunities-list" class="opp-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SCAM SHIELD -->
+    <section id="tab-scam" class="tab-panel">
+      <div class="card scam-card">
+        <div class="card-header">
+          <div>
+            <h2>Scam Shield — WhatsApp &amp; Link Verifier</h2>
+            <p class="muted small">
+              Paste any forwarded WhatsApp/Facebook scholarship message or URL. Verifier inspects the domain,
+              checks registration-fee/EasyPaisa red flags, and cross-checks official sources.
+            </p>
+          </div>
+          <button id="sample-scam-btn" class="btn btn-outline btn-sm" type="button">
+            Load Sample Scam Forward
+          </button>
+        </div>
+
+        <form id="scam-form" class="form-stack">
+          <textarea
+            id="scam-input"
+            rows="5"
+            placeholder="Paste suspicious scholarship message, WhatsApp forward, or URL here..."
+            required
+          ></textarea>
+          <button id="scam-btn" class="btn btn-primary" type="submit">
+            Audit with Verifier Agent
+          </button>
+        </form>
+
+        <div id="scam-result" class="scam-result hidden"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: APPLICATION STUDIO & TRACKER -->
+    <section id="tab-studio" class="tab-panel">
+      <div class="grid-2col studio-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Drafter Studio (Writer ↔ Critic Loop)</h2>
+              <p id="studio-opp-title" class="muted small">
+                Select any verified opportunity in Discover &amp; Match to draft a tailored SOP &amp; email.
+              </p>
+            </div>
+            <div class="studio-controls">
+              <select id="tone-select">
+                <option value="Academic & Formal">Academic &amp; Formal</option>
+                <option value="Concise & Impactful">Concise &amp; Impactful</option>
+                <option value="Startup / Technical">Startup / Technical</option>
+              </select>
+              <button id="redraft-btn" class="btn btn-outline btn-sm" type="button" disabled>
+                Regenerate
+              </button>
+            </div>
+          </div>
+
+          <div id="studio-loading" class="loading-banner hidden">
+            Drafter LoopAgent running: Writer drafting → Critic auditing against CV facts → Revising...
+          </div>
+
+          <div id="critic-box" class="critic-box hidden">
+            <div class="critic-head">
+              <strong>Critic Agent Self-Correction Log</strong>
+              <span id="critic-iterations" class="pill pill-blue"></span>
+            </div>
+            <p id="critic-feedback" class="small"></p>
+            <details>
+              <summary class="small muted">View Draft v1 Opening Excerpt</summary>
+              <p id="draft-v1-excerpt" class="small muted"></p>
+            </details>
+          </div>
+
+          <div id="draft-workspace" class="form-stack hidden">
+            <div class="field">
+              <div class="label-row">
+                <label for="sop-textarea">Tailored Statement of Purpose</label>
+                <button id="copy-sop-btn" class="btn btn-ghost btn-xs" type="button">Copy SOP</button>
+              </div>
+              <textarea id="sop-textarea" rows="10"></textarea>
+            </div>
+
+            <div class="field">
+              <label>Recommended CV Bullet Improvements</label>
+              <ul id="cv-bullets-list" class="bullet-list"></ul>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="email-to-input">Recipient Email (optional)</label>
+                <input id="email-to-input" type="email" placeholder="admissions@example.org" />
+              </div>
+              <div class="field">
+                <label for="email-subject-input">Email Subject</label>
+                <input id="email-subject-input" type="text" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email-body-textarea">Outreach / Application Email Draft</label>
+              <textarea id="email-body-textarea" rows="5"></textarea>
+            </div>
+
+            <div class="approval-bar">
+              <span class="small muted">Human-in-the-loop: Nothing is sent or booked without your approval.</span>
+              <button id="open-approval-btn" class="btn btn-primary" type="button">
+                Review &amp; Approve Package
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Saved Applications Tracker</h2>
+            <button id="refresh-tracker-btn" class="btn btn-ghost btn-xs" type="button">Refresh</button>
+          </div>
+          <div id="tracker-list" class="tracker-list">
+            <p class="muted small">No saved applications yet. Approve a draft package to add deadlines &amp; drafts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PLANNER APPROVAL MODAL -->
+  <div id="approval-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="card-header">
+        <h3>Confirm Application &amp; Deadline Plan</h3>
+        <button id="close-modal-btn" class="btn btn-ghost btn-xs" type="button">✕</button>
+      </div>
+      <p class="small muted">
+        Planner prepares your calendar reminder (`.ics` with 7-day &amp; 2-day alerts) and email draft.
+        No email is automatically sent without your click.
+      </p>
+      <div class="modal-summary">
+        <div><strong>Opportunity:</strong> <span id="modal-opp-title"></span></div>
+        <div><strong>Deadline:</strong> <span id="modal-deadline"></span></div>
+        <div><strong>Email Subject:</strong> <span id="modal-subject"></span></div>
+      </div>
+      <div id="modal-actions-before" class="modal-footer">
+        <button id="cancel-approve-btn" class="btn btn-ghost" type="button">Cancel</button>
+        <button id="confirm-approve-btn" class="btn btn-primary" type="button">
+          Approve &amp; Save Package
+        </button>
+      </div>
+      <div id="modal-actions-after" class="approved-links hidden">
+        <div class="pill pill-emerald">Approved &amp; Saved to Firestore Tracker</div>
+        <div class="action-buttons-grid">
+          <a id="gcal-link" class="btn btn-outline" target="_blank" rel="noopener">Add to Google Calendar</a>
+          <button id="download-ics-btn" class="btn btn-outline" type="button">Download .ics Reminder</button>
+          <a id="gmail-link" class="btn btn-primary" target="_blank" rel="noopener">Open Draft in Gmail</a>
+          <a id="mailto-link" class="btn btn-ghost">Open Default Mail App</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
