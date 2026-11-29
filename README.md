@@ -42,5 +42,6 @@
 ---
 
 ## Documentation
-* [Architecture & Agent Design](docs/ARCHITECTURE.md) *(added as agents & services are built)*
+* [Architecture & Agent Design](docs/ARCHITECTURE.md)
+* [Backend API Reference](docs/API.md)
 * [Setup & Deployment Guide](docs/DEPLOYMENT.md) *(added during deployment phase)*
