@@ -1,6 +1,7 @@
 # OpportunityOps — Multi-Agent Scholarship & Internship Copilot
 
-> Built for **DevFest Pakistan 2026 Buildathon (Theme: Agents of Change)**
+> Built for **DevFest Pakistan 2026 Buildathon (Theme: Agents of Change)**  
+> **Live App:** https://opportunityops.web.app | **API Health:** https://opportunityops.web.app/api/health
 
 **OpportunityOps** is a multi-agent system built on **Google ADK + Gemini (Vertex AI)**, **Firebase (Firestore & Hosting)**, and **Cloud Run** that helps Pakistani students discover verified scholarships and internships, detect scams against official sources, rank eligibility from their CV, draft self-critiqued SOPs/CV bullets, and prepare deadline & email action packages with mandatory human approval.
 
@@ -63,4 +64,4 @@ Then open `http://localhost:5500` (it automatically talks to `http://127.0.0.1:8
 ## Documentation
 * [Architecture & Agent Design](docs/ARCHITECTURE.md)
 * [Backend API Reference](docs/API.md)
-* [Setup & Deployment Guide](docs/DEPLOYMENT.md) *(added during deployment phase)*
+* [Setup & Deployment Guide](docs/DEPLOYMENT.md)

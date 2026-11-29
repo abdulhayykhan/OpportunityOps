@@ -12,8 +12,8 @@ class Settings(BaseSettings):
 
     google_genai_use_vertexai: bool = True
     google_cloud_project: str = "opportunityops"
-    google_cloud_location: str = "us-central1"
-    gemini_model: str = "gemini-2.5-flash"
+    google_cloud_location: str = "global"
+    gemini_model: str = "gemini-3-flash-preview"
     google_api_key: str = ""
     allowed_origins: str = "*"
 
