@@ -1,4 +1,4 @@
-// Firebase Web SDK configuration for OpportunityOps (optional Google Sign-In + Guest fallback)
+// Firebase Web SDK configuration loaded dynamically from Firebase Hosting (/__/firebase/init.json)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import {
   getAuth,
@@ -8,22 +8,8 @@ import {
   signOut,
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDFp6jBuBqPi7AiyV1w6EAyQ55RnLFB8Hc",
-  authDomain: "opportunityops.firebaseapp.com",
-  projectId: "opportunityops",
-  storageBucket: "opportunityops.firebasestorage.app",
-  messagingSenderId: "1092790693842",
-  appId: "1:1092790693842:web:ef42c3d0d980a85da1e20b",
-};
-
 let auth = null;
-try {
-  const app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-} catch (err) {
-  console.warn("Firebase Auth init fallback:", err);
-}
+let authInitPromise = null;
 
 function getGuestId() {
   let id = localStorage.getItem("opportunityops_guest_id");
@@ -34,12 +20,32 @@ function getGuestId() {
   return id;
 }
 
-export function initAuth(onUserChanged) {
-  if (!auth) {
+async function ensureAuth() {
+  if (auth) return auth;
+  if (!authInitPromise) {
+    authInitPromise = (async () => {
+      try {
+        const res = await fetch("/__/firebase/init.json");
+        if (!res.ok) return null;
+        const config = await res.json();
+        const app = initializeApp(config);
+        auth = getAuth(app);
+        return auth;
+      } catch {
+        return null;
+      }
+    })();
+  }
+  return authInitPromise;
+}
+
+export async function initAuth(onUserChanged) {
+  const authInstance = await ensureAuth();
+  if (!authInstance) {
     onUserChanged({ uid: getGuestId(), displayName: "Guest Student", isGuest: true });
     return;
   }
-  onAuthStateChanged(auth, (user) => {
+  onAuthStateChanged(authInstance, (user) => {
     if (user) {
       onUserChanged({
         uid: user.uid,
@@ -53,9 +59,10 @@ export function initAuth(onUserChanged) {
 }
 
 export async function loginWithGoogle() {
-  if (!auth) throw new Error("Firebase Auth unavailable");
+  const authInstance = await ensureAuth();
+  if (!authInstance) throw new Error("Firebase Auth unavailable");
   const provider = new GoogleAuthProvider();
-  return signInWithPopup(auth, provider);
+  return signInWithPopup(authInstance, provider);
 }
 
 export async function logoutUser() {

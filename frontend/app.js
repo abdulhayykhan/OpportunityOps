@@ -1,4 +1,4 @@
-import { initAuth, loginWithGoogle, logoutUser } from "./firebase-config.js";
+import { initAuth, loginWithGoogle, logoutUser } from "./firebase-config.js?v=4";
 
 const API_BASE =
   (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") &&
