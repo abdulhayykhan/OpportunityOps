@@ -70,3 +70,7 @@ Then open `http://localhost:5500` (it automatically talks to `http://127.0.0.1:8
 * [Architecture & Agent Design](docs/ARCHITECTURE.md)
 * [Backend API Reference](docs/API.md)
 * [Setup & Deployment Guide](docs/DEPLOYMENT.md)
+
+---
+
+Made with ❤️ by [Abdul Hayy Khan](https://abdulhayykhan.dev/)

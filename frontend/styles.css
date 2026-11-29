@@ -747,6 +747,28 @@ code {
   gap: 10px;
 }
 
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.footer-author-link {
+  color: var(--emerald-bright);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-author-link:hover {
+  color: var(--cyan);
+  text-decoration: underline;
+}
+
+.app-footer {
+  padding-bottom: 28px;
+}
+
 .footer-status {
   display: inline-flex;
   align-items: center;
