@@ -61,6 +61,11 @@ Then open `http://localhost:5500` (it automatically talks to `http://127.0.0.1:8
 
 ---
 
+## Frontend & UX
+* **SaaS Landing Homepage (`frontend/index.html`):** Hero cockpit preview, interactive 5-agent architecture explorer, capabilities bento grid, and live Cloud Run health badge.
+* **Custom Brand Emblem (`frontend/favicon.svg`):** Intertwined `oo` infinity-ribbon emblem with opportunity north-star spark and matching site favicon.
+* **Glassmorphic Workspace:** Vanilla HTML, CSS, JS (`frontend/styles.css`, `frontend/app.js`) with ambient aurora atmosphere, specular frosted glass cards, cursor spotlight sheen, scroll-reveal animations, live SSE agent pipeline stepper, **Scam Shield**, **Drafter Studio**, and **Planner Approval Modal**.
+
 ## Documentation
 * [Architecture & Agent Design](docs/ARCHITECTURE.md)
 * [Backend API Reference](docs/API.md)

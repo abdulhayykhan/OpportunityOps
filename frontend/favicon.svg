@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1526"/>
+      <stop offset="100%" stop-color="#060913"/>
+    </linearGradient>
+    <linearGradient id="loopLeft" x1="10" y1="20" x2="42" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="55%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="loopRight" x1="24" y1="18" x2="56" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+  <!-- Underpass loop (Right-to-Left bridge) -->
+  <path d="M 32 32 C 37 22, 49 20, 52 32 C 55 44, 41 47, 34 36"
+        stroke="url(#loopRight)" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- Dark cutout for 3D overlap at crossing -->
+  <path d="M 27 26 C 30 30, 34 34, 37 38" stroke="#080e1c" stroke-width="10" stroke-linecap="round"/>
+  <!-- Overpass intertwined OO infinity ribbon -->
+  <path d="M 32 32 C 27 42, 15 44, 12 32 C 9 20, 23 17, 30 28 L 34 36"
+        stroke="url(#loopLeft)" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- Top-right opportunity spark -->
+  <path d="M 50 11 L 51.4 14.6 L 55 16 L 51.4 17.4 L 50 21 L 48.6 17.4 L 45 16 L 48.6 14.6 Z" fill="#34d399"/>
+</svg>

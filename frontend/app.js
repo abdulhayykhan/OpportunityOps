@@ -8,6 +8,45 @@ const API_BASE =
       ? "https://opportunityops-api-1092790693842.us-central1.run.app"
       : "";
 
+const AGENT_INFO = {
+  orchestrator: {
+    badge: "ADK LlmAgent Coordinator",
+    title: "Root Orchestrator (orchestrator_agent)",
+    desc: "Plans and routes across full opportunity discovery, standalone Scam Shield checks, and SOP drafting—enforcing strict rules so flagged scams never reach Matcher and external packages never fire without student approval.",
+    specs: ["Dynamic Intent Routing", "Shared ADK session.state", "Verification Gatekeeper", "Approval Enforcement"],
+  },
+  scout: {
+    badge: "Google Search Grounding",
+    title: "1. Scout Agent (scout_agent)",
+    desc: "Queries live scholarships, fellowships, and internships via Vertex AI Google Search Grounding—extracting deadlines, funding, eligibility criteria, and real source URLs.",
+    specs: ["google_search tool", "Live 2026/2027 Programs", "HEC • PEEF • Fulbright • DAAD", "Structured JSON Output"],
+  },
+  verifier: {
+    badge: "Adversarial Scam Shield",
+    title: "2. Verifier Agent (verifier_agent)",
+    desc: "Independently audits Scout's links (and pasted WhatsApp/FB forwards) in bounded parallel calls—inspecting HTTP redirects, blocking SSRF/shorteners, detecting EasyPaisa/fee scams, and cross-checking official domains.",
+    specs: ["inspect_url_and_domain", "analyze_scam_text", "Official Domain Cross-Check", "Trust Score 0–100"],
+  },
+  matcher: {
+    badge: "Pakistani Grading Aware",
+    title: "3. Matcher Agent (matcher_agent)",
+    desc: "Evaluates verified opportunities against the student's uploaded PDF CV (PyMuPDF + Gemini)—converting CGPA/FSc percentages, highlighting match reasons, and flagging missing documents like IELTS or HEC attestation.",
+    specs: ["PyMuPDF + Gemini Parser", "CGPA & % Scale Context", "Missing Document Gaps", "Strategic Angle"],
+  },
+  drafter: {
+    badge: "ADK LoopAgent (Writer ↔ Critic)",
+    title: "4. Drafter Agent (drafter_agent)",
+    desc: "Runs an iterative Writer-Critic loop: Writer drafts a tailored SOP, 3 CV bullets, and an email; Critic audits every line against CV facts, blocks clichés/hallucinations, and triggers revision before approving.",
+    specs: ["Writer → Critic Loop", "Zero Fabricated Claims", "Visible Revision Log", "3 Custom CV Bullets"],
+  },
+  planner: {
+    badge: "Human-in-the-Loop",
+    title: "5. Planner Agent (planner_agent)",
+    desc: "Generates RFC-5545 .ics calendar reminders (7-day & 2-day alerts), Google Calendar deep links, and Gmail/mailto drafts—saving to Firestore Tracker only after explicit student approval.",
+    specs: [".ics 7d/2d Reminders", "Zero-OAuth Calendar & Gmail", "Firestore Tracker", "Mandatory Approval Modal"],
+  },
+};
+
 const state = {
   user: { uid: "demo-user", displayName: "Guest Student", isGuest: true },
   cvProfile: null,
@@ -48,6 +87,29 @@ function showToast(message) {
   showToast._timer = setTimeout(() => toast.classList.add("hidden"), 3200);
 }
 
+/* ==================== VIEW NAVIGATION (LANDING <-> WORKSPACE) ==================== */
+function showView(viewName, targetTab = null) {
+  const isApp = viewName === "app";
+  $("landing-view").classList.toggle("hidden", isApp);
+  $("app-view").classList.toggle("hidden", !isApp);
+  $("landing-nav").classList.toggle("hidden", isApp);
+  $("landing-actions").classList.toggle("hidden", isApp);
+  $("app-actions").classList.toggle("hidden", !isApp);
+
+  if (isApp) {
+    if (targetTab) switchTab(targetTab);
+    if (window.location.hash !== "#app") {
+      history.replaceState(null, "", "#app");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    if (window.location.hash === "#app") {
+      history.replaceState(null, "", "#home");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
 function switchTab(tabName) {
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.tab === tabName);
@@ -57,6 +119,64 @@ function switchTab(tabName) {
   });
 }
 
+/* ==================== INTERACTIVE LANDING EFFECTS ==================== */
+function initSpotlightAndReveal() {
+  document.querySelectorAll("[data-spotlight]").forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  });
+
+  const revealEls = document.querySelectorAll("[data-reveal]");
+  if (!("IntersectionObserver" in window)) {
+    revealEls.forEach((el) => el.classList.add("revealed"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+}
+
+function renderAgentDetail(key) {
+  const info = AGENT_INFO[key];
+  if (!info) return;
+  document.querySelectorAll(".agent-pill").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.agentInfo === key);
+  });
+  $("agent-detail-badge").textContent = info.badge;
+  $("agent-detail-title").textContent = info.title;
+  $("agent-detail-desc").textContent = info.desc;
+  $("agent-detail-specs").innerHTML = info.specs
+    .map((s) => `<span class="spec-chip">${escapeHtml(s)}</span>`)
+    .join("");
+}
+
+async function checkFooterHealth() {
+  const pill = $("live-status-pill");
+  if (!pill) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/health`);
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    pill.innerHTML = `<span class="pulse-dot"></span><span>API Live • ${escapeHtml(data.model)} • Firestore ${data.firestore_active ? "Connected" : "Ready"}</span>`;
+  } catch {
+    pill.innerHTML = `<span class="pulse-dot"></span><span>Cloud Run API Ready</span>`;
+  }
+}
+
+/* ==================== WORKSPACE LOGIC ==================== */
 function resetStepper() {
   document.querySelectorAll(".step-node").forEach((el) => {
     el.classList.remove("running", "done");
@@ -411,8 +531,6 @@ async function generateDraft() {
     $("email-subject-input").value = draft.email_subject;
     $("email-body-textarea").value = draft.email_body;
   } catch (err) {
-    box.classList.remove("hidden");
-    box.innerHTML = `<div class="pill pill-red">Error</div><p style="margin-top:8px;">${escapeHtml(err.message)}</p>`;
     showToast(err.message);
   } finally {
     $("studio-loading").classList.add("hidden");
@@ -466,8 +584,6 @@ async function confirmAndApprovePlan() {
     await loadTracker();
     showToast("Package approved and saved to tracker!");
   } catch (err) {
-    box.classList.remove("hidden");
-    box.innerHTML = `<div class="pill pill-red">Error</div><p style="margin-top:8px;">${escapeHtml(err.message)}</p>`;
     showToast(err.message);
   } finally {
     btn.disabled = false;
@@ -550,11 +666,40 @@ async function loadTracker() {
       });
     });
   } catch {
-    // non-fatal on initial offline render
+    // non-fatal
   }
 }
 
-// Wire Events
+/* ==================== WIRE ALL EVENTS ==================== */
+// Landing <-> App routing
+$("brand-home-btn").addEventListener("click", (e) => {
+  e.preventDefault();
+  showView("landing");
+});
+$("back-home-btn").addEventListener("click", () => showView("landing"));
+$("enter-app-btn").addEventListener("click", () => showView("app", "discover"));
+$("bottom-launch-btn").addEventListener("click", () => showView("app", "discover"));
+$("agent-try-btn").addEventListener("click", () => showView("app", "discover"));
+$("nav-scam-btn").addEventListener("click", () => showView("app", "scam"));
+$("hero-scam-btn").addEventListener("click", () => showView("app", "scam"));
+$("hero-launch-btn").addEventListener("click", async () => {
+  showView("app", "discover");
+  if (!state.cvProfile) {
+    try {
+      await handleSampleCV();
+    } catch (err) {
+      showToast(err.message);
+    }
+  }
+});
+
+// Interactive Agent Showcase on Landing
+document.querySelectorAll(".agent-pill").forEach((btn) => {
+  btn.addEventListener("click", () => renderAgentDetail(btn.dataset.agentInfo));
+});
+renderAgentDetail("orchestrator");
+
+// Workspace Tabs
 document.querySelectorAll(".tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
@@ -611,7 +756,14 @@ $("auth-btn").addEventListener("click", async () => {
     } else {
       await logoutUser();
     }
-  } catch (err) {
+  } catch {
     showToast("Google Sign-In unavailable until enabled in Firebase Auth; Guest mode works fully!");
   }
 });
+
+initSpotlightAndReveal();
+checkFooterHealth();
+
+if (window.location.hash === "#app") {
+  showView("app", "discover");
+}

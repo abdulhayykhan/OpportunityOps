@@ -4,262 +4,566 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OpportunityOps — Multi-Agent Scholarship &amp; Internship Copilot</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Ambient Glassmorphism Atmosphere -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="aurora-orb orb-emerald"></div>
+    <div class="aurora-orb orb-cyan"></div>
+    <div class="aurora-orb orb-indigo"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Shared Sticky Glass Header -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">OO</div>
-        <div>
-          <h1>OpportunityOps</h1>
-          <p class="brand-sub">Google ADK + Gemini Multi-Agent Copilot for Pakistani Students</p>
+      <a href="#home" id="brand-home-btn" class="brand" aria-label="OpportunityOps Home">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 88 48" fill="none" class="oo-svg">
+            <defs>
+              <linearGradient id="ooGradL" x1="4" y1="8" x2="54" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#34d399" />
+                <stop offset="55%" stop-color="#10b981" />
+                <stop offset="100%" stop-color="#06b6d4" />
+              </linearGradient>
+              <linearGradient id="ooGradR" x1="36" y1="6" x2="84" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="55%" stop-color="#3b82f6" />
+                <stop offset="100%" stop-color="#818cf8" />
+              </linearGradient>
+              <linearGradient id="ooHighlight" x1="12" y1="8" x2="76" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <!-- Right loop underpass -->
+            <path d="M 44 24 C 52 10, 72 8, 76 24 C 80 40, 58 43, 48 29"
+                  stroke="url(#ooGradR)" stroke-width="8.5" stroke-linecap="round" />
+            <!-- Crossing depth shadow -->
+            <path d="M 38 16 C 42 22, 46 26, 50 32"
+                  stroke="#070b15" stroke-width="12.5" stroke-linecap="round" />
+            <!-- Left loop seamlessly intertwined into bridge -->
+            <path d="M 44 24 C 36 38, 16 40, 12 24 C 8 8, 30 5, 40 19 L 48 29"
+                  stroke="url(#ooGradL)" stroke-width="8.5" stroke-linecap="round" />
+            <!-- Specular inner sheen -->
+            <path d="M 15 17 C 20 9, 32 10, 39 19 M 51 14 C 59 9, 71 11, 74 20"
+                  stroke="url(#ooHighlight)" stroke-width="1.6" stroke-linecap="round" />
+            <!-- Opportunity north-star spark -->
+            <path d="M 79 4 L 80.5 7.8 L 84.3 9.3 L 80.5 10.8 L 79 14.6 L 77.5 10.8 L 73.7 9.3 L 77.5 7.8 Z"
+                  fill="#34d399" />
+          </svg>
         </div>
+        <div>
+          <span class="brand-name">OpportunityOps</span>
+          <p class="brand-sub">Multi-Agent Career &amp; Scholarship Copilot</p>
+        </div>
+      </a>
+
+      <!-- Landing Navigation Links -->
+      <nav id="landing-nav" class="landing-nav">
+        <a href="#problem-section" class="nav-link">Why It Matters</a>
+        <a href="#agents-section" class="nav-link">Agent Engine</a>
+        <a href="#features-section" class="nav-link">Capabilities</a>
+      </nav>
+
+      <!-- Landing CTA Actions -->
+      <div id="landing-actions" class="topbar-actions">
+        <button id="nav-scam-btn" class="btn btn-glass btn-sm" type="button">Scam Shield</button>
+        <button id="enter-app-btn" class="btn btn-primary btn-sm" type="button">
+          Launch Copilot <span aria-hidden="true">→</span>
+        </button>
       </div>
-      <div class="topbar-actions">
+
+      <!-- Workspace Actions -->
+      <div id="app-actions" class="topbar-actions hidden">
+        <button id="back-home-btn" class="btn btn-glass btn-sm" type="button">← Home</button>
         <span id="user-pill" class="user-pill">Guest Student</span>
         <button id="auth-btn" class="btn btn-ghost btn-sm" type="button">Sign in with Google</button>
       </div>
     </div>
   </header>
 
-  <nav class="tabbar">
-    <div class="container tabbar-inner">
-      <button class="tab-btn active" data-tab="discover" type="button">
-        1. Discover &amp; Match
-      </button>
-      <button class="tab-btn" data-tab="scam" type="button">
-        2. Scam Shield
-      </button>
-      <button class="tab-btn" data-tab="studio" type="button">
-        3. Application Studio &amp; Tracker <span id="tracker-badge" class="badge-count">0</span>
-      </button>
-    </div>
-  </nav>
+  <!-- ==================== VIEW 1: SAAS LANDING HOMEPAGE ==================== -->
+  <div id="landing-view" class="landing-view">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-copy" data-reveal>
+        <div class="eyebrow-pill">
+          <span class="pulse-dot"></span>
+          <span>Google ADK • Gemini Search Grounding • Built for Pakistan</span>
+        </div>
+        <h1 class="hero-title">
+          Find Verified Scholarships.
+          <span class="text-gradient">Stop Scam Forwards.</span>
+          Draft Winning Applications.
+        </h1>
+        <p class="hero-lead">
+          OpportunityOps replaces fragmented portals, fake WhatsApp registration-fee traps, and generic AI essays
+          with a coordinated 5-agent pipeline—auditing every link, scoring your CV, and refining SOPs with a Critic agent before you apply.
+        </p>
 
-  <main class="container main-content">
-    <!-- TAB 1: DISCOVER & MATCH -->
-    <section id="tab-discover" class="tab-panel active">
-      <div class="grid-2col">
-        <aside class="card sidebar-card">
-          <div class="card-header">
-            <h2>Student CV &amp; Search</h2>
-            <button id="sample-cv-btn" class="btn btn-outline btn-xs" type="button">
-              Load Sample PK CV
-            </button>
+        <div class="hero-cta-row">
+          <button id="hero-launch-btn" class="btn btn-primary btn-lg" type="button">
+            Launch Workspace (1-Click Sample CV) →
+          </button>
+          <button id="hero-scam-btn" class="btn btn-glass btn-lg" type="button">
+            Check a Suspicious Link
+          </button>
+        </div>
+
+        <div class="tech-strip">
+          <span class="tech-tag">Google ADK</span>
+          <span class="tech-tag">Gemini 3 Flash</span>
+          <span class="tech-tag">Vertex AI Grounding</span>
+          <span class="tech-tag">Cloud Run SSE</span>
+          <span class="tech-tag">Firebase Firestore</span>
+        </div>
+      </div>
+
+      <!-- Elevated Glassmorphic Live Preview Cockpit -->
+      <div class="hero-visual" data-reveal>
+        <div class="cockpit-glass" data-spotlight>
+          <div class="cockpit-top">
+            <div class="window-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="cockpit-label">Root Orchestrator • Live Pipeline Preview</span>
+            <span class="pill pill-emerald">Verified Safe</span>
           </div>
 
-          <label class="upload-box" for="cv-file-input">
-            <input id="cv-file-input" type="file" accept=".pdf" hidden />
-            <span class="upload-title">Upload CV PDF</span>
-            <span class="upload-sub" id="cv-file-label">Click to select a PDF (max 5 MB)</span>
-          </label>
-
-          <div id="cv-preview" class="cv-preview hidden">
-            <div class="cv-preview-head">
-              <div>
-                <strong id="cv-name">Student Name</strong>
-                <div id="cv-edu" class="muted small"></div>
+          <div class="cockpit-flow">
+            <div class="flow-row">
+              <div class="flow-icon icon-blue">01</div>
+              <div class="flow-body">
+                <strong>Scout Agent</strong>
+                <span class="small muted">Google Search Grounding → Commonwealth, HEC, DAAD, AI Internships</span>
               </div>
-              <span id="cv-gpa" class="pill pill-emerald"></span>
-            </div>
-            <div id="cv-skills" class="skill-chips"></div>
-          </div>
-
-          <form id="discover-form" class="form-stack">
-            <div class="field">
-              <label for="query-input">What are you looking for?</label>
-              <input
-                id="query-input"
-                type="text"
-                value="fully funded scholarships and AI/software internships for Pakistani students 2026 2027"
-                required
-              />
+              <span class="pill pill-blue">Live</span>
             </div>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="category-select">Category</label>
-                <select id="category-select">
-                  <option value="All">All</option>
-                  <option value="Scholarship">Scholarships</option>
-                  <option value="Internship">Internships</option>
-                  <option value="Fellowship">Fellowships</option>
-                </select>
+            <div class="flow-row">
+              <div class="flow-icon icon-emerald">02</div>
+              <div class="flow-body">
+                <strong>Verifier Agent (Scam Shield)</strong>
+                <span class="small muted">Checks .edu.pk / .gov.pk domains • Blocks EasyPaisa/fee scams</span>
               </div>
-              <div class="field">
-                <label for="region-select">Target Region</label>
-                <select id="region-select">
-                  <option value="Pakistan & International">Pakistan &amp; Global</option>
-                  <option value="Pakistan Only">Pakistan Local</option>
-                  <option value="Europe, UK, USA & Asia">International</option>
-                </select>
+              <span class="pill pill-emerald">98 / 100</span>
+            </div>
+
+            <div class="flow-row">
+              <div class="flow-icon icon-cyan">03</div>
+              <div class="flow-body">
+                <strong>Matcher Agent</strong>
+                <span class="small muted">FAST-NUCES 3.68 CGPA + ML Projects → Missing IELTS flagged</span>
               </div>
+              <span class="pill pill-blue">91% Fit</span>
             </div>
 
-            <button id="discover-btn" class="btn btn-primary btn-full" type="submit">
-              Run Multi-Agent Search &amp; Verify
-            </button>
-          </form>
-        </aside>
-
-        <div class="results-column">
-          <div class="card stepper-card">
-            <div class="stepper-header">
-              <h2>Live Agent Pipeline</h2>
-              <span id="pipeline-status-text" class="muted small">Ready — upload CV or load sample CV to begin</span>
+            <div class="flow-row">
+              <div class="flow-icon icon-indigo">04</div>
+              <div class="flow-body">
+                <strong>Drafter (Writer ↔ Critic Loop)</strong>
+                <span class="small muted">Rejects clichés &amp; unverified claims → Revises SOP + 3 CV bullets</span>
+              </div>
+              <span class="pill pill-amber">2 Passes</span>
             </div>
-            <div class="stepper">
-              <div class="step-node" data-agent="orchestrator"><span class="dot"></span>Orchestrator</div>
-              <div class="step-node" data-agent="scout"><span class="dot"></span>Scout</div>
-              <div class="step-node" data-agent="verifier"><span class="dot"></span>Verifier</div>
-              <div class="step-node" data-agent="matcher"><span class="dot"></span>Matcher</div>
+
+            <div class="flow-row">
+              <div class="flow-icon icon-emerald">05</div>
+              <div class="flow-body">
+                <strong>Planner (Human-in-the-Loop)</strong>
+                <span class="small muted">.ics 7d/2d alerts + Gmail draft • Zero auto-send without approval</span>
+              </div>
+              <span class="pill pill-emerald">Approved</span>
             </div>
           </div>
-
-          <div id="opportunities-empty" class="card empty-state">
-            <h3>Find Verified Opportunities Tailored to Your CV</h3>
-            <p>
-              <strong>Scout</strong> searches live web sources, <strong>Verifier</strong> audits official domains and
-              scam signals in parallel, and <strong>Matcher</strong> ranks your fit with missing document checks.
-            </p>
-          </div>
-
-          <div id="opportunities-list" class="opp-list"></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: SCAM SHIELD -->
-    <section id="tab-scam" class="tab-panel">
-      <div class="card scam-card">
-        <div class="card-header">
-          <div>
-            <h2>Scam Shield — WhatsApp &amp; Link Verifier</h2>
-            <p class="muted small">
-              Paste any forwarded WhatsApp/Facebook scholarship message or URL. Verifier inspects the domain,
-              checks registration-fee/EasyPaisa red flags, and cross-checks official sources.
-            </p>
-          </div>
-          <button id="sample-scam-btn" class="btn btn-outline btn-sm" type="button">
-            Load Sample Scam Forward
-          </button>
-        </div>
+    <!-- Problem Strip -->
+    <section id="problem-section" class="landing-section container">
+      <div class="section-head" data-reveal>
+        <span class="section-kicker">THE CHALLENGE</span>
+        <h2>Why Talented Pakistani Students Miss Out</h2>
+        <p class="muted">Applying for scholarships and internships shouldn’t feel like navigating a minefield.</p>
+      </div>
 
-        <form id="scam-form" class="form-stack">
-          <textarea
-            id="scam-input"
-            rows="5"
-            placeholder="Paste suspicious scholarship message, WhatsApp forward, or URL here..."
-            required
-          ></textarea>
-          <button id="scam-btn" class="btn btn-primary" type="submit">
-            Audit with Verifier Agent
-          </button>
-        </form>
-
-        <div id="scam-result" class="scam-result hidden"></div>
+      <div class="grid-3col">
+        <article class="glass-card" data-spotlight data-reveal>
+          <div class="feature-icon icon-blue">◈</div>
+          <h3>Scattered Information</h3>
+          <p class="muted small">
+            HEC, PEEF, Fulbright, Erasmus, and tech internships live across dozens of portals and PDFs with ever-changing deadlines.
+          </p>
+        </article>
+        <article class="glass-card" data-spotlight data-reveal>
+          <div class="feature-icon icon-red">⚑</div>
+          <h3>WhatsApp &amp; Fee Scams</h3>
+          <p class="muted small">
+            Fraudulent forwards impersonating HEC/PM schemes demand Rs. 1,500–2,000 via EasyPaisa/JazzCash on fake `.blogspot` sites.
+          </p>
+        </article>
+        <article class="glass-card" data-spotlight data-reveal>
+          <div class="feature-icon icon-emerald">✦</div>
+          <h3>Generic Rejected Essays</h3>
+          <p class="muted small">
+            Copy-pasted AI SOPs get flagged immediately—and standard chatbots often fabricate skills or ignore Pakistani academic scales.
+          </p>
+        </article>
       </div>
     </section>
 
-    <!-- TAB 3: APPLICATION STUDIO & TRACKER -->
-    <section id="tab-studio" class="tab-panel">
-      <div class="grid-2col studio-grid">
-        <div class="card">
-          <div class="card-header">
+    <!-- Interactive Multi-Agent Showcase -->
+    <section id="agents-section" class="landing-section container">
+      <div class="section-head" data-reveal>
+        <span class="section-kicker">AGENTS CHECKING EACH OTHER</span>
+        <h2>Inside the Multi-Agent Architecture</h2>
+        <p class="muted">Click any agent below to inspect how the Google ADK Root Orchestrator coordinates real tools and verification loops.</p>
+      </div>
+
+      <div class="agent-showcase glass-card" data-spotlight data-reveal>
+        <div class="agent-selector" role="tablist" aria-label="Select ADK Agent">
+          <button class="agent-pill active" data-agent-info="orchestrator" type="button">Root Orchestrator</button>
+          <button class="agent-pill" data-agent-info="scout" type="button">1. Scout</button>
+          <button class="agent-pill" data-agent-info="verifier" type="button">2. Verifier</button>
+          <button class="agent-pill" data-agent-info="matcher" type="button">3. Matcher</button>
+          <button class="agent-pill" data-agent-info="drafter" type="button">4. Drafter Loop</button>
+          <button class="agent-pill" data-agent-info="planner" type="button">5. Planner</button>
+        </div>
+
+        <div id="agent-detail-panel" class="agent-detail-panel">
+          <div class="agent-detail-head">
             <div>
-              <h2>Drafter Studio (Writer ↔ Critic Loop)</h2>
-              <p id="studio-opp-title" class="muted small">
-                Select any verified opportunity in Discover &amp; Match to draft a tailored SOP &amp; email.
+              <span id="agent-detail-badge" class="pill pill-emerald">ADK LlmAgent Coordinator</span>
+              <h3 id="agent-detail-title">Root Orchestrator (`orchestrator_agent`)</h3>
+            </div>
+            <button id="agent-try-btn" class="btn btn-outline btn-sm" type="button">Test Live in Workspace →</button>
+          </div>
+          <p id="agent-detail-desc" class="muted">
+            Plans and routes across full discovery, standalone Scam Shield checks, and application drafting—enforcing strict safety rules so flagged scams never reach Matcher and external packages never fire without student approval.
+          </p>
+          <div id="agent-detail-specs" class="specs-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities Bento Grid -->
+    <section id="features-section" class="landing-section container">
+      <div class="section-head" data-reveal>
+        <span class="section-kicker">BUILT FOR REAL USE</span>
+        <h2>Every Stage Verified End-to-End</h2>
+      </div>
+
+      <div class="bento-grid">
+        <article class="glass-card bento-wide" data-spotlight data-reveal>
+          <span class="pill pill-red">Standalone Mode</span>
+          <h3>Scam Shield for WhatsApp &amp; Facebook Forwards</h3>
+          <p class="muted small">
+            Paste any forwarded message or link. Verifier inspects HTTP redirects, blocks SSRF/URL shorteners, scans for EasyPaisa/JazzCash fee traps, and cross-checks official `.gov.pk` and `.edu.pk` portals via Google Search.
+          </p>
+          <div class="mini-scam-preview">
+            <code>"Send Rs 1,800 processing fee via EasyPaisa..."</code>
+            <span class="pill pill-red">Flagged • Trust 0/100</span>
+          </div>
+        </article>
+
+        <article class="glass-card" data-spotlight data-reveal>
+          <span class="pill pill-blue">Pakistani Grading Context</span>
+          <h3>Smart CV Fit &amp; Gap Scoring</h3>
+          <p class="muted small">
+            Parses your PDF CV via PyMuPDF + Gemini, understands CGPA/4.0 and FSc percentages, and surfaces missing requirements like IELTS or HEC attestation early.
+          </p>
+        </article>
+
+        <article class="glass-card" data-spotlight data-reveal>
+          <span class="pill pill-amber">ADK LoopAgent</span>
+          <h3>Writer ↔ Critic Self-Correction</h3>
+          <p class="muted small">
+            An adversarial Critic audits Draft v1 against your CV facts, rejects clichés or fabricated claims, and displays the exact revision log alongside your final SOP.
+          </p>
+        </article>
+
+        <article class="glass-card bento-wide" data-spotlight data-reveal>
+          <span class="pill pill-emerald">Zero-OAuth Friction</span>
+          <h3>Human-Approved Calendar &amp; Email Package</h3>
+          <p class="muted small">
+            Preview and edit everything before approving. Generates an RFC-5545 `.ics` file with 7-day and 2-day reminders, 1-click Google Calendar link, Gmail draft, and Firestore Application Tracker entry.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="landing-section container">
+      <div class="cta-banner glass-card" data-spotlight data-reveal>
+        <div>
+          <h2>Ready to Run OpportunityOps on Your CV?</h2>
+          <p class="muted">Test instantly with our pre-loaded Pakistani CS student CV or upload your own PDF.</p>
+        </div>
+        <div class="hero-cta-row">
+          <button id="bottom-launch-btn" class="btn btn-primary btn-lg" type="button">Open Copilot Workspace →</button>
+          <a href="https://github.com/abdulhayykhan/OpportunityOps" target="_blank" rel="noopener" class="btn btn-glass btn-lg">
+            GitHub Repo ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer container">
+      <div class="footer-left">
+        <span class="brand-name small">OpportunityOps</span>
+        <span class="muted small">• DevFest Pakistan 2026 Buildathon</span>
+      </div>
+      <div id="live-status-pill" class="footer-status">
+        <span class="pulse-dot"></span>
+        <span>Checking live backend...</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== VIEW 2: MULTI-AGENT APP WORKSPACE ==================== -->
+  <div id="app-view" class="app-view hidden">
+    <nav class="tabbar">
+      <div class="container tabbar-inner">
+        <button class="tab-btn active" data-tab="discover" type="button">
+          1. Discover &amp; Match
+        </button>
+        <button class="tab-btn" data-tab="scam" type="button">
+          2. Scam Shield
+        </button>
+        <button class="tab-btn" data-tab="studio" type="button">
+          3. Application Studio &amp; Tracker <span id="tracker-badge" class="badge-count">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="container main-content">
+      <!-- TAB 1: DISCOVER & MATCH -->
+      <section id="tab-discover" class="tab-panel active">
+        <div class="grid-2col">
+          <aside class="card glass-card sidebar-card" data-spotlight>
+            <div class="card-header">
+              <h2>Student CV &amp; Search</h2>
+              <button id="sample-cv-btn" class="btn btn-outline btn-xs" type="button">
+                Load Sample PK CV
+              </button>
+            </div>
+
+            <label class="upload-box" for="cv-file-input">
+              <input id="cv-file-input" type="file" accept=".pdf" hidden />
+              <span class="upload-title">Upload CV PDF</span>
+              <span class="upload-sub" id="cv-file-label">Click to select a PDF (max 5 MB)</span>
+            </label>
+
+            <div id="cv-preview" class="cv-preview hidden">
+              <div class="cv-preview-head">
+                <div>
+                  <strong id="cv-name">Student Name</strong>
+                  <div id="cv-edu" class="muted small"></div>
+                </div>
+                <span id="cv-gpa" class="pill pill-emerald"></span>
+              </div>
+              <div id="cv-skills" class="skill-chips"></div>
+            </div>
+
+            <form id="discover-form" class="form-stack">
+              <div class="field">
+                <label for="query-input">What are you looking for?</label>
+                <input
+                  id="query-input"
+                  type="text"
+                  value="fully funded scholarships and AI/software internships for Pakistani students 2026 2027"
+                  required
+                />
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="category-select">Category</label>
+                  <select id="category-select">
+                    <option value="All">All</option>
+                    <option value="Scholarship">Scholarships</option>
+                    <option value="Internship">Internships</option>
+                    <option value="Fellowship">Fellowships</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="region-select">Target Region</label>
+                  <select id="region-select">
+                    <option value="Pakistan & International">Pakistan &amp; Global</option>
+                    <option value="Pakistan Only">Pakistan Local</option>
+                    <option value="Europe, UK, USA & Asia">International</option>
+                  </select>
+                </div>
+              </div>
+
+              <button id="discover-btn" class="btn btn-primary btn-full" type="submit">
+                Run Multi-Agent Search &amp; Verify
+              </button>
+            </form>
+          </aside>
+
+          <div class="results-column">
+            <div class="card glass-card stepper-card">
+              <div class="stepper-header">
+                <h2>Live Agent Pipeline</h2>
+                <span id="pipeline-status-text" class="muted small">Ready — upload CV or load sample CV to begin</span>
+              </div>
+              <div class="stepper">
+                <div class="step-node" data-agent="orchestrator"><span class="dot"></span>Orchestrator</div>
+                <div class="step-node" data-agent="scout"><span class="dot"></span>Scout</div>
+                <div class="step-node" data-agent="verifier"><span class="dot"></span>Verifier</div>
+                <div class="step-node" data-agent="matcher"><span class="dot"></span>Matcher</div>
+              </div>
+            </div>
+
+            <div id="opportunities-empty" class="card glass-card empty-state">
+              <h3>Find Verified Opportunities Tailored to Your CV</h3>
+              <p>
+                <strong>Scout</strong> searches live web sources, <strong>Verifier</strong> audits official domains and
+                scam signals in parallel, and <strong>Matcher</strong> ranks your fit with missing document checks.
               </p>
             </div>
-            <div class="studio-controls">
-              <select id="tone-select">
-                <option value="Academic & Formal">Academic &amp; Formal</option>
-                <option value="Concise & Impactful">Concise &amp; Impactful</option>
-                <option value="Startup / Technical">Startup / Technical</option>
-              </select>
-              <button id="redraft-btn" class="btn btn-outline btn-sm" type="button" disabled>
-                Regenerate
-              </button>
-            </div>
-          </div>
 
-          <div id="studio-loading" class="loading-banner hidden">
-            Drafter LoopAgent running: Writer drafting → Critic auditing against CV facts → Revising...
-          </div>
-
-          <div id="critic-box" class="critic-box hidden">
-            <div class="critic-head">
-              <strong>Critic Agent Self-Correction Log</strong>
-              <span id="critic-iterations" class="pill pill-blue"></span>
-            </div>
-            <p id="critic-feedback" class="small"></p>
-            <details>
-              <summary class="small muted">View Draft v1 Opening Excerpt</summary>
-              <p id="draft-v1-excerpt" class="small muted"></p>
-            </details>
-          </div>
-
-          <div id="draft-workspace" class="form-stack hidden">
-            <div class="field">
-              <div class="label-row">
-                <label for="sop-textarea">Tailored Statement of Purpose</label>
-                <button id="copy-sop-btn" class="btn btn-ghost btn-xs" type="button">Copy SOP</button>
-              </div>
-              <textarea id="sop-textarea" rows="10"></textarea>
-            </div>
-
-            <div class="field">
-              <label>Recommended CV Bullet Improvements</label>
-              <ul id="cv-bullets-list" class="bullet-list"></ul>
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="email-to-input">Recipient Email (optional)</label>
-                <input id="email-to-input" type="email" placeholder="admissions@example.org" />
-              </div>
-              <div class="field">
-                <label for="email-subject-input">Email Subject</label>
-                <input id="email-subject-input" type="text" />
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="email-body-textarea">Outreach / Application Email Draft</label>
-              <textarea id="email-body-textarea" rows="5"></textarea>
-            </div>
-
-            <div class="approval-bar">
-              <span class="small muted">Human-in-the-loop: Nothing is sent or booked without your approval.</span>
-              <button id="open-approval-btn" class="btn btn-primary" type="button">
-                Review &amp; Approve Package
-              </button>
-            </div>
+            <div id="opportunities-list" class="opp-list"></div>
           </div>
         </div>
+      </section>
 
-        <div class="card">
+      <!-- TAB 2: SCAM SHIELD -->
+      <section id="tab-scam" class="tab-panel">
+        <div class="card glass-card scam-card" data-spotlight>
           <div class="card-header">
-            <h2>Saved Applications Tracker</h2>
-            <button id="refresh-tracker-btn" class="btn btn-ghost btn-xs" type="button">Refresh</button>
+            <div>
+              <h2>Scam Shield — WhatsApp &amp; Link Verifier</h2>
+              <p class="muted small">
+                Paste any forwarded WhatsApp/Facebook scholarship message or URL. Verifier inspects the domain,
+                checks registration-fee/EasyPaisa red flags, and cross-checks official sources.
+              </p>
+            </div>
+            <button id="sample-scam-btn" class="btn btn-outline btn-sm" type="button">
+              Load Sample Scam Forward
+            </button>
           </div>
-          <div id="tracker-list" class="tracker-list">
-            <p class="muted small">No saved applications yet. Approve a draft package to add deadlines &amp; drafts.</p>
+
+          <form id="scam-form" class="form-stack">
+            <textarea
+              id="scam-input"
+              rows="5"
+              placeholder="Paste suspicious scholarship message, WhatsApp forward, or URL here..."
+              required
+            ></textarea>
+            <button id="scam-btn" class="btn btn-primary" type="submit">
+              Audit with Verifier Agent
+            </button>
+          </form>
+
+          <div id="scam-result" class="scam-result hidden"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: APPLICATION STUDIO & TRACKER -->
+      <section id="tab-studio" class="tab-panel">
+        <div class="grid-2col studio-grid">
+          <div class="card glass-card">
+            <div class="card-header">
+              <div>
+                <h2>Drafter Studio (Writer ↔ Critic Loop)</h2>
+                <p id="studio-opp-title" class="muted small">
+                  Select any verified opportunity in Discover &amp; Match to draft a tailored SOP &amp; email.
+                </p>
+              </div>
+              <div class="studio-controls">
+                <select id="tone-select">
+                  <option value="Academic & Formal">Academic &amp; Formal</option>
+                  <option value="Concise & Impactful">Concise &amp; Impactful</option>
+                  <option value="Startup / Technical">Startup / Technical</option>
+                </select>
+                <button id="redraft-btn" class="btn btn-outline btn-sm" type="button" disabled>
+                  Regenerate
+                </button>
+              </div>
+            </div>
+
+            <div id="studio-loading" class="loading-banner hidden">
+              Drafter LoopAgent running: Writer drafting → Critic auditing against CV facts → Revising...
+            </div>
+
+            <div id="critic-box" class="critic-box hidden">
+              <div class="critic-head">
+                <strong>Critic Agent Self-Correction Log</strong>
+                <span id="critic-iterations" class="pill pill-blue"></span>
+              </div>
+              <p id="critic-feedback" class="small"></p>
+              <details>
+                <summary class="small muted">View Draft v1 Opening Excerpt</summary>
+                <p id="draft-v1-excerpt" class="small muted"></p>
+              </details>
+            </div>
+
+            <div id="draft-workspace" class="form-stack hidden">
+              <div class="field">
+                <div class="label-row">
+                  <label for="sop-textarea">Tailored Statement of Purpose</label>
+                  <button id="copy-sop-btn" class="btn btn-ghost btn-xs" type="button">Copy SOP</button>
+                </div>
+                <textarea id="sop-textarea" rows="10"></textarea>
+              </div>
+
+              <div class="field">
+                <label>Recommended CV Bullet Improvements</label>
+                <ul id="cv-bullets-list" class="bullet-list"></ul>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="email-to-input">Recipient Email (optional)</label>
+                  <input id="email-to-input" type="email" placeholder="admissions@example.org" />
+                </div>
+                <div class="field">
+                  <label for="email-subject-input">Email Subject</label>
+                  <input id="email-subject-input" type="text" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="email-body-textarea">Outreach / Application Email Draft</label>
+                <textarea id="email-body-textarea" rows="5"></textarea>
+              </div>
+
+              <div class="approval-bar">
+                <span class="small muted">Human-in-the-loop: Nothing is sent or booked without your approval.</span>
+                <button id="open-approval-btn" class="btn btn-primary" type="button">
+                  Review &amp; Approve Package
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card glass-card">
+            <div class="card-header">
+              <h2>Saved Applications Tracker</h2>
+              <button id="refresh-tracker-btn" class="btn btn-ghost btn-xs" type="button">Refresh</button>
+            </div>
+            <div id="tracker-list" class="tracker-list">
+              <p class="muted small">No saved applications yet. Approve a draft package to add deadlines &amp; drafts.</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <!-- PLANNER APPROVAL MODAL -->
   <div id="approval-modal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-backdrop"></div>
-    <div class="modal-card">
+    <div class="modal-card glass-card">
       <div class="card-header">
         <h3>Confirm Application &amp; Deadline Plan</h3>
         <button id="close-modal-btn" class="btn btn-ghost btn-xs" type="button">✕</button>
