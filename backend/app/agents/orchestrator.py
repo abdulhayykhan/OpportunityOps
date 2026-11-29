@@ -128,13 +128,19 @@ async def run_discovery_pipeline(request: DiscoveryRequest) -> AsyncGenerator[di
         yield _sse("complete", {"items": [], "flagged_count": 0})
         return
 
-    # 2. VERIFIER (Parallel across candidates)
+    # 2. VERIFIER (Bounded concurrency across candidates to prevent Vertex AI RPM bursts)
     yield _sse("step", {
         "agent": "verifier",
         "status": "running",
-        "message": f"Verifier auditing {len(opportunities)} URLs & domains in parallel against official sources...",
+        "message": f"Verifier auditing {len(opportunities)} URLs & domains against official sources...",
     })
-    verifications = await asyncio.gather(*(_verify_single_opportunity(opp) for opp in opportunities))
+    sem = asyncio.Semaphore(2)
+
+    async def _bounded_verify(opp: Opportunity) -> VerificationResult:
+        async with sem:
+            return await _verify_single_opportunity(opp)
+
+    verifications = await asyncio.gather(*(_bounded_verify(opp) for opp in opportunities))
     ver_map = {v.opportunity_id: v for v in verifications}
 
     safe_opps = [o for o in opportunities if ver_map[o.id].trust_status != "Flagged"]

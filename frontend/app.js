@@ -4,7 +4,9 @@ const API_BASE =
   (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") &&
   window.location.port !== "8080"
     ? "http://127.0.0.1:8080"
-    : "";
+    : window.location.hostname.endsWith(".web.app") || window.location.hostname.endsWith(".firebaseapp.com")
+      ? "https://opportunityops-api-1092790693842.us-central1.run.app"
+      : "";
 
 const state = {
   user: { uid: "demo-user", displayName: "Guest Student", isGuest: true },
@@ -310,7 +312,10 @@ async function runScamShield(e) {
         body: JSON.stringify({ text_or_url: input }),
       }
     );
-    if (!res.ok) throw new Error("Verification failed");
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: `Verification failed (${res.status})` }));
+      throw new Error(err.detail || "Verification failed");
+    }
     const v = await res.json();
 
     box.classList.remove("hidden");
@@ -353,6 +358,8 @@ async function runScamShield(e) {
       }
     `;
   } catch (err) {
+    box.classList.remove("hidden");
+    box.innerHTML = `<div class="pill pill-red">Error</div><p style="margin-top:8px;">${escapeHtml(err.message)}</p>`;
     showToast(err.message);
   } finally {
     btn.disabled = false;
@@ -404,6 +411,8 @@ async function generateDraft() {
     $("email-subject-input").value = draft.email_subject;
     $("email-body-textarea").value = draft.email_body;
   } catch (err) {
+    box.classList.remove("hidden");
+    box.innerHTML = `<div class="pill pill-red">Error</div><p style="margin-top:8px;">${escapeHtml(err.message)}</p>`;
     showToast(err.message);
   } finally {
     $("studio-loading").classList.add("hidden");
@@ -457,6 +466,8 @@ async function confirmAndApprovePlan() {
     await loadTracker();
     showToast("Package approved and saved to tracker!");
   } catch (err) {
+    box.classList.remove("hidden");
+    box.innerHTML = `<div class="pill pill-red">Error</div><p style="margin-top:8px;">${escapeHtml(err.message)}</p>`;
     showToast(err.message);
   } finally {
     btn.disabled = false;

@@ -118,6 +118,8 @@ async def scam_check(request: ScamCheckRequest, user_id: str = Query(default="de
         db_service.log_scam_check(user_id, request.text_or_url, result)
         return result
     except Exception as exc:
+        if "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+            raise HTTPException(status_code=429, detail="AI model is temporarily busy (rate limit). Please retry in a few seconds.") from exc
         raise HTTPException(status_code=500, detail=f"Verification error: {type(exc).__name__}: {exc}") from exc
 
 
@@ -127,6 +129,8 @@ async def create_draft(request: DraftRequest) -> DraftPackage:
     try:
         return await run_draft_pipeline(request)
     except Exception as exc:
+        if "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+            raise HTTPException(status_code=429, detail="AI model is temporarily busy (rate limit). Please retry in a few seconds.") from exc
         raise HTTPException(status_code=500, detail=f"Drafting error: {type(exc).__name__}: {exc}") from exc
 
 
